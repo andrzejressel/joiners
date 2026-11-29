@@ -2,6 +2,7 @@
 site_url = "https://joiners.readthedocs.io"
 site_name = "Joiners"
 repo_url = "https://github.com/andrzejressel/joiners"
+edit_uri = "edit/main/docs/"
 
 nav = [
     { "Get started" = "index.md" },
