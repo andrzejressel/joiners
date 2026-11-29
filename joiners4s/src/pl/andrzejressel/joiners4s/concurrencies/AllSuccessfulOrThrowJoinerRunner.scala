@@ -2,7 +2,6 @@ package pl.andrzejressel.joiners4s.concurrencies
 
 import pl.andrzejressel.joiners.JoinerRunner
 import pl.andrzejressel.joiners4s.Extensions.toCallable
-import pl.andrzejressel.joiners4s.Extensions.toScala
 
 import java.util.List as JList
 import java.util.concurrent.Callable
@@ -29,12 +28,12 @@ trait AllSuccessfulOrThrowJoinerRunner {
     *   If the current thread was interrupted while waiting for the callables to
     */
   def apply[T1, T2](f1: => T1, f2: => T2): (T1, T2) = {
-    JoinerRunner.jdk.allSuccessfulOrThrow
+    val result = JoinerRunner.jdk.allSuccessfulOrThrow
       .run[T1, T2](
         (() => f1).toCallable,
         (() => f2).toCallable
       )
-      .toScala
+    (result.value0(), result.value1())
   }
 
   /** Runs the given functions in parallel and returns their results as a tuple.
