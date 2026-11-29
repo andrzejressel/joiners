@@ -15,17 +15,23 @@ import java.util.concurrent.ExecutionException
 
 class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
 
-  test("Two callables - anySuccessfulOrThrow returns the first successful result") {
+  test(
+    "Two callables - anySuccessfulOrThrow returns the first successful result"
+  ) {
     assertEquals(
-      JoinerRunner.JDK.AnySuccessfulOrThrow(1, {
-        Thread.sleep(Int.MaxValue)
-        2
-      }),
+      JoinerRunner.JDK.AnySuccessfulOrThrow(
+        1, {
+          Thread.sleep(Int.MaxValue)
+          2
+        }
+      ),
       OneOf2.first(1)
     )
   }
 
-  test("Two callables - anySuccessfulOrThrow returns the second successful result") {
+  test(
+    "Two callables - anySuccessfulOrThrow returns the second successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         {
@@ -47,7 +53,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     }
   }
 
-  test("Three callables - anySuccessfulOrThrow returns the third successful result") {
+  test(
+    "Three callables - anySuccessfulOrThrow returns the third successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -58,7 +66,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("Four callables - anySuccessfulOrThrow returns the fourth successful result") {
+  test(
+    "Four callables - anySuccessfulOrThrow returns the fourth successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -70,7 +80,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("Five callables - anySuccessfulOrThrow returns the fifth successful result") {
+  test(
+    "Five callables - anySuccessfulOrThrow returns the fifth successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -83,7 +95,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("Six callables - anySuccessfulOrThrow returns the sixth successful result") {
+  test(
+    "Six callables - anySuccessfulOrThrow returns the sixth successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -97,7 +111,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("Seven callables - anySuccessfulOrThrow returns the seventh successful result") {
+  test(
+    "Seven callables - anySuccessfulOrThrow returns the seventh successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -112,7 +128,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("Eight callables - anySuccessfulOrThrow returns the eighth successful result") {
+  test(
+    "Eight callables - anySuccessfulOrThrow returns the eighth successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -128,7 +146,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("Nine callables - anySuccessfulOrThrow returns the ninth successful result") {
+  test(
+    "Nine callables - anySuccessfulOrThrow returns the ninth successful result"
+  ) {
     assertEquals(
       JoinerRunner.JDK.AnySuccessfulOrThrow(
         { Thread.sleep(Int.MaxValue); 1 },
@@ -145,7 +165,9 @@ class AnySuccessfulOrThrowJoinerRunnerSpec extends FunSuite {
     )
   }
 
-  test("anySuccessfulOrThrow returns the index and value of the first successful computation") {
+  test(
+    "anySuccessfulOrThrow returns the index and value of the first successful computation"
+  ) {
     val result = JoinerRunner.JDK.AnySuccessfulOrThrow(
       Seq(
         () => { Thread.sleep(Int.MaxValue); 1 },
