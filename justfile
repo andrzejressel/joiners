@@ -1,6 +1,9 @@
 set windows-shell := ["pwsh.exe", "-c"]
 
+# Rune few times - sometimes second format is required after the first one changes some files
 fmt:
+    ./mill "mill.scalalib.scalafmt/" + "__.fix"
+    ./mill "mill.scalalib.scalafmt/" + "__.fix"
     ./mill "mill.scalalib.scalafmt/" + "__.fix"
 
 test:

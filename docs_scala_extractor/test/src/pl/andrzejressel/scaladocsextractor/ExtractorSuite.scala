@@ -1,6 +1,8 @@
 package pl.andrzejressel.scaladocsextractor
 
-import pl.andrzejressel.scaladocsextractor.{Extractor, ScalaFile, ScalaSnippet}
+import pl.andrzejressel.scaladocsextractor.Extractor
+import pl.andrzejressel.scaladocsextractor.ScalaFile
+import pl.andrzejressel.scaladocsextractor.ScalaSnippet
 
 import java.nio.file.Files
 import java.nio.file.Paths
