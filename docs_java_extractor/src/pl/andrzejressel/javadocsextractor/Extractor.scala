@@ -71,7 +71,7 @@ object Extractor {
     JavaFile(
       packages = Seq("pl", "andrzejressel", "javadocsextractor", "generated"),
       fileName = s"$className.java",
-      content = lines.mkString(System.lineSeparator()).trim
+      content = lines.mkString("\n").trim
     )
   }
 
@@ -79,7 +79,7 @@ object Extractor {
     val imports = snippet.linesIterator.filter(_.startsWith("import")).toList
     val snippetWithoutImports = snippet.linesIterator
       .filterNot(_.startsWith("import"))
-      .mkString(System.lineSeparator())
+      .mkString("\n")
       .trim
     val lineWithExpectedResult =
       snippet.lines().filter(line => !line.isBlank).toList.getLast
