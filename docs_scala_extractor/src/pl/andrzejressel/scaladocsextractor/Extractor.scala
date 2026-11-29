@@ -65,7 +65,7 @@ object Extractor {
     ScalaFile(
       packages = Seq("pl", "andrzejressel", "scaladocsextractor", "generated"),
       fileName = s"$className.scala",
-      content = lines.mkString(System.lineSeparator()).trim
+      content = lines.mkString("\n").trim
     )
   }
 
