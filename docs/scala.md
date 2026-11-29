@@ -11,7 +11,7 @@ libraryDependencies += "pl.andrzejressel" %% "joiners4s" % "0.0.0-DEV"
 ### Mill
 
 ```scala
-mvn"pl.andrzejressel::joiners4s:0.0.0.2"
+mvn"pl.andrzejressel::joiners4s:0.0.0-DEV"
 ```
 
 ## Joiners
