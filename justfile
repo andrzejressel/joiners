@@ -4,7 +4,6 @@ set windows-shell := ["pwsh.exe", "-c"]
 fmt:
     ./mill "mill.scalalib.scalafmt/" + "__.fix"
     ./mill "mill.scalalib.scalafmt/" + "__.fix"
-    ./mill "mill.scalalib.scalafmt/" + "__.fix"
 
 test:
     ./mill __.test
