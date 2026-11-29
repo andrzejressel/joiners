@@ -22,7 +22,8 @@ mvn"pl.andrzejressel::joiners4s:0.0.0-DEV"
 
 ```scala
 import pl.andrzejressel.joiners4s.JoinerRunner
-import pl.andrzejressel.oneof.OneOf2
+import pl.andrzejressel.oneof.OneOf2.First
+import pl.andrzejressel.oneof.OneOf2.Second
 
 val result = JoinerRunner.JDK.AnySuccessfulOrThrow(
   "1",
@@ -30,8 +31,8 @@ val result = JoinerRunner.JDK.AnySuccessfulOrThrow(
 )
 
 result match {
-  case OneOf2.First(first) => s"Result is a String: $first"
-  case OneOf2.Second(second) => s"Result is an Integer: $second"
+  case First(first) => s"Result is a String: $first"
+  case Second(second) => s"Result is an Integer: $second"
 } // Result: Result is a String: 1
 ```
 
