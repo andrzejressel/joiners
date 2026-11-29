@@ -25,7 +25,7 @@ Joiners is a Java and Scala library that provides a simple way of running multip
 </dependency>
 ```
 
-### Gradle
+#### Gradle
 
 ```kotlin
 dependencies {
