@@ -122,7 +122,8 @@ trait MyScalaModule
   override def scalaDocOptions = super.scalaDocOptions() ++ Seq(
     "-external-mappings:" +
       s".*scala.*::scaladoc3::https://scala-lang.org/api/3.x/," +
-      s".*java.*::javadoc::https://docs.oracle.com/en/java/javase/27/docs/api/java.base/"
+      s".*java.*::javadoc::https://docs.oracle.com/en/java/javase/27/docs/api/java.base/," +
+      s".*oneof.*::javadoc::https://javadoc.io/doc/pl.andrzejressel/oneof/0.0.2/pl.andrzejressel.oneof/"
   )
 
   private def isInCI: T[Boolean] = Task.Input {

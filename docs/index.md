@@ -33,6 +33,20 @@ dependencies {
 }
 ```
 
+### Scala
+
+#### SBT
+
+```scala
+libraryDependencies += "pl.andrzejressel" %% "joiners4s" % "0.0.0-DEV"
+```
+
+#### Mill
+
+```scala
+mvn"pl.andrzejressel::joiners4s:0.0.0.2"
+```
+
 ## Quick start
 
 ### Java
@@ -50,4 +64,16 @@ return switch (result) {
     case OneOf2.First(var first) -> "Result is a String: " + first;
     case OneOf2.Second(var second) -> "Result is an Integer: " + second;
 }; // Result: Result is a String: 1
+```
+
+### Scala
+
+```scala
+import pl.andrzejressel.joiners4s.JoinerRunner
+
+val result: (Boolean, Int) = JoinerRunner.JDK.AllSuccessfulOrThrow(
+  { Thread.sleep(100); true },
+  2
+) 
+result // Result: (true,2)
 ```

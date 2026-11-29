@@ -7,7 +7,7 @@ import java.util.List as JList
 import java.util.concurrent.Callable
 import scala.jdk.CollectionConverters.*
 
-trait AllSuccessfulOrThrowJoinerRunner {
+private[joiners4s] trait AllSuccessfulOrThrowJoinerRunner {
 
   /** Runs the given functions in parallel and returns a tuple containing the
     * results if both complete successfully. If any callable fails, it throws an
