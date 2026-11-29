@@ -16,7 +16,27 @@ mvn"pl.andrzejressel::joiners4s:0.0.0-DEV"
 
 ## Joiners
 
-### first successful value (`allSuccessfulOrThrow`)
+### first successful value (`anySuccessfulOrThrow`)
+
+`JoinerRunner.JDK.AnySuccessfulOrThrow(...)` returns the first successful value or throws an exception if all tasks fail. Provided lambdas can have different return types, the result is wrapped in [OneOf](https://javadoc.io/doc/pl.andrzejressel/oneof/latest/pl.andrzejressel.oneof/pl/andrzejressel/oneof/package-summary.html) object that can be exhaustively matched on.
+
+```scala
+import pl.andrzejressel.joiners4s.JoinerRunner
+import pl.andrzejressel.oneof.OneOf2
+
+val result = JoinerRunner.JDK.AnySuccessfulOrThrow(
+  "1",
+  { Thread.sleep(100); 2 },
+)
+
+result match {
+  case OneOf2.First(first) => s"Result is a String: $first"
+  case OneOf2.Second(second) => s"Result is an Integer: $second"
+} // Result: Result is a String: 1
+```
+
+
+### all successful value (`allSuccessfulOrThrow`)
 
 `JoinerRunner.JDK.AllSuccessfulOrThrow(...)` returns all successfull values or thrown an exception if any task fails. The value is returned as Tuple of return objects in order of provided lambdas.
 
