@@ -33,7 +33,7 @@ object Extractor {
     document.accept(visitor)
     val stringSnippets = visitor.getSnippets
 
-    stringSnippets.map(convertStringToJavaSnippet)
+    stringSnippets.map(convertStringToScalaSnippet)
   }
 
   def generateScalaFileFromJavaSnippet(scalaSnippet: ScalaSnippet): ScalaFile = {
@@ -47,15 +47,13 @@ object Extractor {
     val lines = ListBuffer.empty[String]
     lines += s"package pl.andrzejressel.scaladocsextractor.generated;"
     lines += ""
-    scalaSnippet.imports.foreach { imp =>
-      lines += imp
-    }
     lines += ""
     lines += s"class $className extends munit.FunSuite {"
     lines += "    test(\"testSnippet\") {"
     lines += "        val result = {"
     scalaSnippet.code.linesIterator.foreach { line =>
-      lines += s"                $line"
+      if line.isBlank then lines += ""
+      else lines += s"                $line"
     }
     lines += "            }"
     lines += s"        assertEquals(\"$escapedExpectedOutput\", result.toString());"
@@ -69,19 +67,14 @@ object Extractor {
     )
   }
 
-  private def convertStringToJavaSnippet(snippet: String): ScalaSnippet = {
-    val imports = snippet.linesIterator.filter(_.startsWith("import")).toList
-    val snippetWithoutImports = snippet.linesIterator
-      .filterNot(_.startsWith("import"))
-      .mkString(System.lineSeparator())
-      .trim
+  private def convertStringToScalaSnippet(snippet: String): ScalaSnippet = {
     val lineWithExpectedResult =
       snippet.lines().filter(line => !line.isBlank).toList.getLast
     val expectedResultRegex = ".*Result:\\s*(.*?)\\s*$".r
 
     lineWithExpectedResult match {
       case expectedResultRegex(result) =>
-        ScalaSnippet(imports, snippetWithoutImports, result)
+        ScalaSnippet(snippet, result)
       case _ =>
         throw new IllegalArgumentException(
           s"Expected result not found in last line [$lineWithExpectedResult] of snippet: [$snippet]."

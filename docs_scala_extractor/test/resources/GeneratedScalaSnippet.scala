@@ -1,10 +1,11 @@
 package pl.andrzejressel.scaladocsextractor.generated;
 
-import pl.andrzejressel.joiners4s.JoinerRunner
 
-class GeneratedScalaSnippet2090659533 extends munit.FunSuite {
+class GeneratedScalaSnippet1759803572 extends munit.FunSuite {
     test("testSnippet") {
         val result = {
+                import pl.andrzejressel.joiners4s.JoinerRunner
+
                 val result: (String, Int) = JoinerRunner.JDK.AllSuccessfulOrThrow(
                   { Thread.sleep(100); "1" },
                   2

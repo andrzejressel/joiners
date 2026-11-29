@@ -15,13 +15,15 @@ class ExtractorSuite extends munit.FunSuite {
       snippets,
       Seq(
         ScalaSnippet(
-          imports = Seq("import pl.andrzejressel.joiners4s.JoinerRunner"),
           expectedOutput = "(1,2)",
-          code = """val result: (String, Int) = JoinerRunner.JDK.AllSuccessfulOrThrow(
+          code = """import pl.andrzejressel.joiners4s.JoinerRunner
+                   |
+                   |val result: (String, Int) = JoinerRunner.JDK.AllSuccessfulOrThrow(
                    |  { Thread.sleep(100); "1" },
                    |  2
                    |)
-                   |result // Result: (1,2)""".stripMargin
+                   |result // Result: (1,2)
+                   |""".stripMargin
         )
       )
     )
@@ -41,7 +43,7 @@ class ExtractorSuite extends munit.FunSuite {
           packages =
             Seq("pl", "andrzejressel", "scaladocsextractor", "generated"),
           fileName =
-            "GeneratedScalaSnippet2090659533.scala", // The hash code will vary, so this is just a placeholder
+            "GeneratedScalaSnippet1759803572.scala", // The hash code will vary, so this is just a placeholder
           content = Files.readString(Paths.get(expectedFile.toURI))
         )
       )
