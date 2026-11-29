@@ -8,7 +8,11 @@ nav = [
     { "Java" = [
         { "Quick start" = "java.md" },
         { "Javadoc" = "modules/javadoc/" },
-    ] }
+    ] },
+    { "Scala" = [
+        { "Quick start" = "scala.md" },
+        { "Scaladoc" = "modules/scaladoc/" },
+    ] },
 ]
 
 # extra_css = ["stylesheets/extra.css"]
