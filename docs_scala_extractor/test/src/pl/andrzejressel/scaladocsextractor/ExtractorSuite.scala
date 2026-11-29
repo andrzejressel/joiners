@@ -32,7 +32,7 @@ class ExtractorSuite extends munit.FunSuite {
   test("generate scala file") {
     val fileUrl = getClass.getResource("/markdown.md")
     val file = new java.io.File(fileUrl.toURI)
-    val expectedUrl = getClass.getResource("/GeneratedScalaSnippet.scala")
+    val expectedUrl = getClass.getResource("/GeneratedScalaSnippet.scala.file")
     val expectedFile = new java.io.File(expectedUrl.toURI)
     val snippets = Extractor.extract(file)
     val scalaFiles = snippets.map(Extractor.generateScalaFileFromJavaSnippet)

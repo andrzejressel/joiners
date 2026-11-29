@@ -36,7 +36,9 @@ object Extractor {
     stringSnippets.map(convertStringToScalaSnippet)
   }
 
-  def generateScalaFileFromJavaSnippet(scalaSnippet: ScalaSnippet): ScalaFile = {
+  def generateScalaFileFromJavaSnippet(
+      scalaSnippet: ScalaSnippet
+  ): ScalaFile = {
     // I have to use lines so the mismatch between Windows and Unix end lines won't affect the hash code.
     val fileHashCode = scalaSnippet.code.lines().toList.hashCode().abs
     val className = s"GeneratedScalaSnippet$fileHashCode"
@@ -87,7 +89,10 @@ object Extractor {
     private val snippets = ListBuffer.empty[String]
 
     override def visit(node: org.commonmark.node.FencedCodeBlock): Unit = {
-      if node.getInfo.startsWith("scala") && !node.getLiteral.startsWith("libraryDependencies += ") && !node.getLiteral.startsWith("mvn") then {
+      if node.getInfo.startsWith("scala") && !node.getLiteral.startsWith(
+          "libraryDependencies += "
+        ) && !node.getLiteral.startsWith("mvn")
+      then {
         val code = node.getLiteral
         snippets += code
       }
