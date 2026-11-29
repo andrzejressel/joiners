@@ -5,7 +5,7 @@
 ### SBT
 
 ```scala
-libraryDependencies += "pl.andrzejressel" %% "joiners4s" % "0.0.0-DEV"
+libraryDependencies += "pl.andrzejressel" %% "joiners4s" % "0.0.0.3"
 ```
 
 ### Mill

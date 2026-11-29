@@ -8,7 +8,7 @@
 <dependency>
     <groupId>pl.andrzejressel</groupId>
     <artifactId>joiners</artifactId>
-    <version>0.0.0-DEV</version>
+    <version>0.0.0.3</version>
 </dependency>
 ```
 
@@ -16,7 +16,7 @@
 
 ```kotlin
 dependencies {
-    implementation("pl.andrzejressel:joiners:0.0.0-DEV")
+    implementation("pl.andrzejressel:joiners:0.0.0.3")
 }
 ```
 

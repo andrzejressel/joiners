@@ -21,7 +21,7 @@ Joiners is a Java and Scala library that provides a simple way of running multip
 <dependency>
     <groupId>pl.andrzejressel</groupId>
     <artifactId>joiners</artifactId>
-    <version>0.0.0-DEV</version>
+    <version>0.0.0.3</version>
 </dependency>
 ```
 
@@ -29,7 +29,7 @@ Joiners is a Java and Scala library that provides a simple way of running multip
 
 ```kotlin
 dependencies {
-    implementation("pl.andrzejressel:joiners:0.0.0-DEV")
+    implementation("pl.andrzejressel:joiners:0.0.0.3")
 }
 ```
 
