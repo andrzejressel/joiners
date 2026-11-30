@@ -32,7 +32,7 @@ class ListUtils {
     }
 
     /// Extracts Callable from `Pair<Integer, Callable<T>>` to `Callable<Pair<Integer, T>>` so that we can use the index in the result
-    static <T> List<Callable<Pair<Integer, T>>> extractCallable(List<Pair<Integer, Callable<T>>> list) {
+    static <T> List<Callable<Pair<Integer, T>>> extractCallable(List<Pair<Integer, Callable<? extends T>>> list) {
         var result = new ArrayList<Callable<Pair<Integer, T>>>();
         for (var pair : list) {
             result.add(() -> {

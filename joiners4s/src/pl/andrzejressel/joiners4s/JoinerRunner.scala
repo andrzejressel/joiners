@@ -2,6 +2,7 @@ package pl.andrzejressel.joiners4s
 
 import pl.andrzejressel.joiners.JoinerRunner.joinCallables
 import pl.andrzejressel.joiners4s.concurrencies.AllSuccessfulOrThrowJoinerRunner
+import pl.andrzejressel.joiners4s.concurrencies.AnySuccessfulOrThrowJoinerRunner
 import pl.andrzejressel.joiners4s.concurrencies.EitherFirstSuccessfulJoinerRunner
 
 import java.util.concurrent.Callable
@@ -21,8 +22,20 @@ import scala.jdk.CollectionConverters.*
   */
 object JoinerRunner {
 
+  /** Provides a Scala-friendly way to use the
+    * [[java.util.concurrent.StructuredTaskScope.Joiner JDK Joiners]]
+    */
   object JDK {
+
+    /** Provides a Scala-friendly way to use the
+      * [[java.util.concurrent.StructuredTaskScope.Joiner.allSuccessfulOrThrow allSuccessfulOrThrow Joiner]]
+      */
     object AllSuccessfulOrThrow extends AllSuccessfulOrThrowJoinerRunner
+
+    /** Provides a Scala-friendly way to use the
+      * [[java.util.concurrent.StructuredTaskScope.Joiner.anySuccessfulOrThrow() anySuccessfulOrThrow Joiner]]
+      */
+    object AnySuccessfulOrThrow extends AnySuccessfulOrThrowJoinerRunner
   }
 
   /** Provides a Scala-friendly way to use the

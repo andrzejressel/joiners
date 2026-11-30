@@ -10,6 +10,7 @@ import pl.andrzejressel.oneof.OneOf7;
 import pl.andrzejressel.oneof.OneOf8;
 import pl.andrzejressel.oneof.OneOf9;
 
+import java.util.Collection;
 import java.util.List;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutionException;
@@ -219,12 +220,11 @@ public class AnySuccessfulOrThrowJoinerRunner {
      * @throws ExecutionException   Wrapper exception over the exception thrown by the callable that failed
      * @throws InterruptedException If the current thread was interrupted while waiting for the callables to complete
      */
-    private Pair<Integer, Object> run(List<Callable<?>> callables) throws ExecutionException, InterruptedException {
-        var objectCallables = ListUtils.convertQuestionMarkListToObjectList(callables);
-        var callablesWithIndex = zipWithIndex(objectCallables);
-        var indexInsideCallablePairs = extractCallable(callablesWithIndex);
+    public <T> Pair<Integer, T> run(List<Callable<? extends T>> callables) throws ExecutionException, InterruptedException {
+        var callablesWithIndex = ListUtils.zipWithIndex(callables);
+        var indexInsideCallablePairs = ListUtils.extractCallable(callablesWithIndex);
 
-        var joiner = StructuredTaskScope.Joiner.<Pair<Integer, Object>>anySuccessfulOrThrow();
+        var joiner = StructuredTaskScope.Joiner.<Pair<Integer, T>>anySuccessfulOrThrow();
 
         return JoinerRunner.joinCallables(joiner, indexInsideCallablePairs);
     }
