@@ -22,11 +22,13 @@ dependencies {
 
 ## Joiners
 
-### first successful value (`anySuccessfulOrThrow`)
+### JDK
+
+Following methods are for [JDK Joiners](https://download.java.net/java/early_access/jdk28/docs/api/java.base/java/util/concurrent/StructuredTaskScope.Joiner.html#)
+
+#### first successful value (`anySuccessfulOrThrow`)
 
 `JoinerRunner.jdk.anySuccessfulOrThrow.run(...)` returns the first successful value or throws an exception if all tasks fail. Provided lambdas can have different return types, the result is wrapped in [OneOf](https://javadoc.io/doc/pl.andrzejressel/oneof/latest/pl.andrzejressel.oneof/pl/andrzejressel/oneof/package-summary.html) object that can be exhaustively matched on.
-
-#### Usage
 
 ```java
 import pl.andrzejressel.joiners.JoinerRunner;
@@ -43,11 +45,9 @@ return switch (result) {
 }; // Result: Result is a String: 1
 ```
 
-### all successful values (`allSuccessfulOrThrow`)
+#### all successful values (`allSuccessfulOrThrow`)
 
 `JoinerRunner.jdk.allSuccessfulOrThrow.run(...)` returns all successful values or throws an exception if any task fails. The value is returned as [Tuple](https://javadoc.io/doc/io.arxila.javatuples/javatuples/latest/arxila.javatuples/io/arxila/javatuples/package-summary.html) object. Provided lambdas can have different return types - the tuple is parameterized by every single return type.
-
-#### Usage
 
 ```java
 import pl.andrzejressel.joiners.JoinerRunner;
